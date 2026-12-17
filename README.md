@@ -1,15 +1,16 @@
-# Procurement agent workflow
+# Can a buyer compare a single chair with a carton?
 
-A planning note for a procurement workflow. The repository contains no executable application, vendor integrations, price data or approval engine.
+**Procurement workflow · Proposed test case**. A team needs 12 chairs. The quotes below are fictional and use the same currency.
 
-## A request worth testing
+| Quote | Pack size | Packs needed | Goods | Delivery | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A at $24 | 1 | 12 | $288 | $12 | $300 |
+| B at $94 | 4 | 3 | $282 | Unknown | Pending |
 
-A team requests 12 chairs. One quote prices each chair separately. A second quote prices cartons of four and lists shipping as a separate charge. Comparing the two displayed unit prices would answer the wrong question.
+Quote B looks cheaper until shipping enters the calculation. At **$18** delivery the two totals match. Above $18 the first quote costs less.
 
-For this example, a reviewer could record the requested quantity, pack size, pack price, currency and shipping for each quote. The second supplier requires three cartons. If its shipping charge is unknown, leave the delivered total open and flag the missing information.
+## Where should the workflow stop?
 
-## Where an agent might help
+A useful assistant would surface the missing field and attach a source to each extracted price. A human reviewer could then check the pack size and decide whether to request delivery terms. Contacting suppliers and placing orders require independent authorization.
 
-An initial prototype could turn two fictional quotes into a comparison table with a source reference for every number. A reviewer could then verify the arithmetic, inspect any missing fields and decide whether to proceed. The comparison itself would confer no authority to contact a supplier or place an order.
-
-The first useful test case would contain both fictional quotes and a hand-checked expected table. This repository has no measured cost or time savings.
+This repository contains the comparison design only. There are no vendor connections, purchasing tools or measured savings.
